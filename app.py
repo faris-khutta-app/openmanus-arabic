@@ -13,7 +13,7 @@ DAILY_LIMIT = int(os.getenv("DAILY_LIMIT", "15"))
 (ROOT / "config").mkdir(exist_ok=True)
 (ROOT / "config" / "config.toml").write_text(
     f'[llm]\nmodel = "{MODEL}"\nbase_url = "{BASE}"\napi_key = "{KEY}"\n'
-    f'max_tokens = 2048\ntemperature = 0.3\n\n[daytona]\ndaytona_api_key = "unused"\n', encoding="utf-8")
+    f'max_tokens = 4096\ntemperature = 0.3\n\n[daytona]\ndaytona_api_key = "unused"\n', encoding="utf-8")
 os.environ.pop("VENICE_API_KEY", None)
 
 from fastapi import FastAPI, Header, HTTPException
